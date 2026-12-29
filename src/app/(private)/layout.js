@@ -1,8 +1,10 @@
 import Navigation from '@/components/layout/Navigation';
+import { requireOwnerPage } from '@/server/auth';
 import styles from './layout.module.css';
 
-// Login protection is added here in Phase 2.
-export default function PrivateLayout({ children }) {
+export default async function PrivateLayout({ children }) {
+  await requireOwnerPage();
+
   return (
     <>
       <Navigation />

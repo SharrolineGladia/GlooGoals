@@ -1,0 +1,43 @@
+.main {
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: 18vh 1.5rem 2rem;
+  text-align: center;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.form input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
+}
+
+.form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--terracotta-strong);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  margin: 0;
+  color: var(--terracotta-strong);
+}

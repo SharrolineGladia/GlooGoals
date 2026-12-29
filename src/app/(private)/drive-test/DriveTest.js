@@ -5,7 +5,7 @@
 
 import { useState } from 'react';
 import { driveImageUrl, driveOriginalUrl, driveVideoUrl, parseDriveId } from '@/lib/drive';
-import styles from './page.module.css';
+import styles from './DriveTest.module.css';
 
 function Tester({ label, render }) {
   const [link, setLink] = useState('');
@@ -32,9 +32,9 @@ function Tester({ label, render }) {
   );
 }
 
-export default function DriveTestPage() {
+export default function DriveTest() {
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <h1>Drive media test</h1>
       <p>Set each file to “Anyone with the link: Viewer”, then open this page signed out of Google.</p>
       <Tester
@@ -50,6 +50,6 @@ export default function DriveTestPage() {
           <iframe className={styles.video} src={driveVideoUrl(id)} title="Test video from Drive" allow="fullscreen" />
         )}
       />
-    </main>
+    </div>
   );
 }

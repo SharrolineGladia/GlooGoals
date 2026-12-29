@@ -1,7 +1,15 @@
-import Placeholder from '@/components/layout/Placeholder';
+import SignOut from '@/components/settings/SignOut';
+import { requireOwnerPage } from '@/server/auth';
 
 export const metadata = { title: 'Settings' };
 
-export default function SettingsPage() {
-  return <Placeholder title="Settings">Your preferences will be here.</Placeholder>;
+export default async function SettingsPage() {
+  await requireOwnerPage();
+
+  return (
+    <>
+      <h1>Settings</h1>
+      <SignOut />
+    </>
+  );
 }

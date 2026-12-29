@@ -49,3 +49,52 @@ textarea {
   outline: 2px solid var(--terracotta-strong);
   outline-offset: 2px;
 }
+
+/* Buttons and form fields shared by every page */
+.button {
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.button.primary {
+  border-color: var(--terracotta-strong);
+  background: var(--terracotta-strong);
+  color: var(--paper);
+}
+
+.button:disabled {
+  opacity: 0.6;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--terracotta-strong);
+}

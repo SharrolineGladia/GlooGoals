@@ -1,0 +1,35 @@
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.page section {
+  margin-top: 3rem;
+}
+
+.heading {
+  border-bottom: 1px solid var(--rose);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.stats {
+  color: var(--ink-soft);
+}
+
+.bar {
+  width: 100%;
+  accent-color: var(--sage);
+}
+
+.goals {
+  padding-left: 1.25rem;
+}
+
+.goals span {
+  color: var(--ink-soft);
+}

@@ -13,7 +13,7 @@ export default async function EntryPage({ params }) {
         <Link href="/journal">← Journal</Link>
       </p>
       <EntryView entry={entry} />
-      <EntryActions id={entry.id} title={entry.title} />
+      <EntryActions id={entry.id} title={entry.title} shared={entry.shared} />
     </div>
   );
 }

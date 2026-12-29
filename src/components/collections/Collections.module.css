@@ -1,0 +1,71 @@
+.tiles,
+.gallery,
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf {
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+
+.tile,
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tile {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.tile h2 {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+.tile p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.picture,
+.blank,
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.blank,
+.cover {
+  background: linear-gradient(135deg, var(--line), var(--rose));
+}
+
+.cover {
+  aspect-ratio: 2 / 3;
+  box-shadow: var(--shadow);
+}
+
+img.cover {
+  background: none;
+}
+
+.note {
+  margin: 1rem 0 0;
+  color: var(--sage-strong);
+  list-style: none;
+}

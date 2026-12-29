@@ -3,7 +3,12 @@ import { SESSION_COOKIE, readToken } from '@/server/session';
 
 // A first, quick filter. Pages and API routes check again against the database,
 // which also catches sessions ended by "sign out everywhere".
-const PUBLIC = [/^\/login$/, /^\/api\/auth\/login$/, /^\/share\//];
+const PUBLIC = [
+  /^\/login$/,
+  /^\/api\/auth\/login$/,
+  /^\/share\//,
+  /^\/(manifest\.webmanifest|icon\.svg|apple-icon)$/, // needed to add to a home screen
+];
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;

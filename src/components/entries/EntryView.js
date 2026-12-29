@@ -1,15 +1,38 @@
 import Link from 'next/link';
-import { formatDay } from '@/lib/journal';
+import MediaGrid from '@/components/media/MediaGrid';
+import { DETAIL_STATUSES, formatDay } from '@/lib/journal';
 import styles from './Entries.module.css';
 
-/** The reading view. Sharing will reuse it, with `linkTags` off. */
-export default function EntryView({ entry, linkTags = true }) {
+/** The extra facts for books, learning, projects and activities. */
+function facts({ kind, details }) {
+  const status = DETAIL_STATUSES.find((item) => item.value === details.status)?.label;
+  const day = (value) => value && formatDay(value);
+  const lines = {
+    book: [
+      details.author && `by ${details.author}`,
+      details.startedOn && `Started ${day(details.startedOn)}`,
+      details.finishedOn && `Finished ${day(details.finishedOn)}`,
+      details.rating > 0 && `${'★'.repeat(details.rating)}${'☆'.repeat(5 - details.rating)}`,
+    ],
+    learning: [status, details.progressNote],
+    project: [status],
+    activity: [details.activityName],
+  };
+  return (lines[kind] ?? []).filter(Boolean);
+}
+
+/** The reading view. A shared page shows no category, tags or extra facts. */
+export default function EntryView({ entry, shared = false }) {
+  const extra = shared ? [] : facts(entry);
   return (
     <article>
       <p className={styles.meta}>
-        {formatDay(entry.date, { weekday: 'long' })} · {entry.category}
+        {formatDay(entry.date, { weekday: 'long' })}
+        {!shared && ` · ${entry.category}`}
       </p>
       <h1 className={styles.viewTitle}>{entry.title}</h1>
+      {extra.length > 0 && <p className={styles.meta}>{extra.join(' · ')}</p>}
+      {entry.media.length > 0 && <MediaGrid items={entry.media} />}
       <div className={styles.content}>{entry.content}</div>
 
       {entry.links.length > 0 && (
@@ -24,17 +47,13 @@ export default function EntryView({ entry, linkTags = true }) {
         </ul>
       )}
 
-      {entry.tags.length > 0 && (
+      {!shared && entry.tags.length > 0 && (
         <p className={styles.tags}>
-          {entry.tags.map((tag) =>
-            linkTags ? (
-              <Link key={tag} href={`/journal?tag=${encodeURIComponent(tag)}`}>
-                #{tag}
-              </Link>
-            ) : (
-              <span key={tag}>#{tag}</span>
-            ),
-          )}
+          {entry.tags.map((tag) => (
+            <Link key={tag} href={`/journal?tag=${encodeURIComponent(tag)}`}>
+              #{tag}
+            </Link>
+          ))}
         </p>
       )}
     </article>

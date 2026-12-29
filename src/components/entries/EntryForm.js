@@ -4,8 +4,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import { useSave } from '@/components/ui/useSave';
+import { driveOriginalUrl } from '@/lib/drive';
 import { ENTRY_LIMITS, parseTags } from '@/lib/journal';
+import DetailsFields from './DetailsFields';
 import { readDraft, removeDraft, writeDraft } from './drafts';
+import MediaInput from './MediaInput';
 import styles from './Entries.module.css';
 
 const noSubscription = () => () => {};
@@ -22,7 +25,17 @@ export default function EntryForm(props) {
   return inBrowser ? <Form {...props} /> : <p role="status">Turning the page…</p>;
 }
 
-function Form({ entry, categories }) {
+const NO_DETAILS = {
+  author: '',
+  startedOn: '',
+  finishedOn: '',
+  rating: 0,
+  status: '',
+  progressNote: '',
+  activityName: '',
+};
+
+function Form({ entry, categories, defaultCategoryId }) {
   const router = useRouter();
   const { save, busy, error } = useSave();
   const key = entry?.id ?? 'new';
@@ -31,25 +44,39 @@ function Form({ entry, categories }) {
   const original = () => ({
     title: entry?.title ?? '',
     date: entry?.date ?? today(),
-    categoryId: entry?.categoryId ?? categories[0].id,
+    categoryId: entry?.categoryId ?? defaultCategoryId ?? categories[0].id,
     content: entry?.content ?? '',
     tags: entry?.tags.join(', ') ?? '',
     links: entry?.links ?? [],
+    details: entry?.details ?? NO_DETAILS,
+    media:
+      entry?.media.map(({ driveFileId, type, caption, role }) => ({
+        link: driveOriginalUrl(driveFileId),
+        type,
+        caption,
+        role,
+      })) ?? [],
   });
 
   // A draft of an entry that has since changed elsewhere is out of date.
   const [draft] = useState(() => {
     const saved = readDraft(key);
-    return saved?.base === base ? saved.values : null;
+    // spread over the empty form, in case the draft predates a newer field
+    return saved?.base === base ? { ...original(), ...saved.values } : null;
   });
   const [values, setValues] = useState(() => draft ?? original());
   const [restored, setRestored] = useState(Boolean(draft));
 
+  // takes the latest values, because adding media finishes after a short wait
   function change(patch) {
-    const next = { ...values, ...patch };
-    setValues(next);
-    writeDraft(key, { base, values: next });
+    setValues((current) => {
+      const next = { ...current, ...(typeof patch === 'function' ? patch(current) : patch) };
+      writeDraft(key, { base, values: next });
+      return next;
+    });
   }
+
+  const kind = categories.find((category) => category.id === values.categoryId)?.defaultKind ?? 'general';
 
   const field = (name) => ({ value: values[name], onChange: (event) => change({ [name]: event.target.value }) });
   const changeLink = (index, patch) =>
@@ -65,6 +92,7 @@ function Form({ entry, categories }) {
     event.preventDefault();
     const body = {
       ...values,
+      media: values.media.map((item) => (kind === 'book' ? item : { ...item, role: 'attachment' })),
       tags: parseTags(values.tags),
       links: values.links.filter((link) => link.url.trim()),
     };
@@ -112,10 +140,22 @@ function Form({ entry, categories }) {
         </label>
       </div>
 
+      <DetailsFields
+        kind={kind}
+        details={values.details}
+        onChange={(patch) => change((current) => ({ details: { ...current.details, ...patch } }))}
+      />
+
       <label className="field">
-        What happened?
+        {kind === 'book' ? 'Review and notes' : kind === 'learning' ? 'Notes and ideas learned' : 'What happened?'}
         <textarea className={styles.writing} rows={12} {...field('content')} maxLength={ENTRY_LIMITS.content} />
       </label>
+
+      <MediaInput
+        items={values.media}
+        allowCover={kind === 'book'}
+        onChange={(update) => change((current) => ({ media: update(current.media) }))}
+      />
 
       <label className="field">
         Tags (separate with commas)

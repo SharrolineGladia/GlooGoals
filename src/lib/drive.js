@@ -30,3 +30,10 @@ export const driveImageUrl = (id, width = 1600) =>
 export const driveVideoUrl = (id) => `https://drive.google.com/file/d/${id}/preview`;
 
 export const driveOriginalUrl = (id) => `https://drive.google.com/file/d/${id}/view`;
+
+/** Guesses "image" or "video" from a file name, or null. */
+export function typeFromName(name) {
+  if (/\.(jpe?g|png|gif|webp|heic|heif|avif|bmp|tiff?)$/i.test(name)) return 'image';
+  if (/\.(mp4|mov|m4v|webm|avi|mkv|3gp|mts)$/i.test(name)) return 'video';
+  return null;
+}

@@ -48,13 +48,13 @@ async function findEditable(id) {
 const duplicate = (error, name) =>
   error.code === DUPLICATE_KEY ? new AppError(409, `You already have “${name}”.`) : error;
 
-export async function createCategory({ name }) {
+export async function createCategory({ name, defaultKind = 'general' }) {
   await connectDb();
   await ensureCategories();
   await Category.init();
   const last = await Category.findOne().sort({ order: -1 }).lean();
   try {
-    const category = await Category.create({ name, order: last.order + 1 });
+    const category = await Category.create({ name, defaultKind, order: last.order + 1 });
     return { id: String(category._id) };
   } catch (error) {
     throw duplicate(error, name);

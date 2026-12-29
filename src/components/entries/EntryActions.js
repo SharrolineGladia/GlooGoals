@@ -6,11 +6,13 @@ import { useState } from 'react';
 import Dialog from '@/components/ui/Dialog';
 import { useSave } from '@/components/ui/useSave';
 import { removeDraft } from './drafts';
+import ShareDialog from './ShareDialog';
 
-export default function EntryActions({ id, title }) {
+export default function EntryActions({ id, title, shared }) {
   const router = useRouter();
   const { save, busy, error } = useSave();
   const [confirming, setConfirming] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   async function remove() {
     if (!(await save('DELETE', `/api/entries/${id}`, undefined, { refresh: false }))) return;
@@ -24,6 +26,10 @@ export default function EntryActions({ id, title }) {
       <Link className="button" style={{ display: 'grid', placeItems: 'center', textDecoration: 'none' }} href={`/journal/${id}/edit`}>
         Edit
       </Link>
+      <button type="button" className="button" onClick={() => setSharing(true)}>
+        {shared ? 'Sharing: on' : 'Share'}
+      </button>
+      {sharing && <ShareDialog id={id} shared={shared} onClose={() => setSharing(false)} />}
       <button type="button" className="button" onClick={() => setConfirming(true)}>
         Delete
       </button>

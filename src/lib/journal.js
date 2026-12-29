@@ -11,7 +11,20 @@ export const DEFAULT_CATEGORIES = [
   { name: 'Other', defaultKind: 'general', isFallback: true },
 ];
 
-export const ENTRY_LIMITS = { title: 200, content: 50_000, tag: 40, tags: 20, links: 10, label: 120, url: 2000 };
+export const ENTRY_LIMITS = { title: 200, content: 50_000, tag: 40, tags: 20, links: 10, label: 120, url: 2000, media: 40, caption: 200 };
+
+export const DETAIL_STATUSES = [
+  { value: 'planned', label: 'Planned' },
+  { value: 'in_progress', label: 'In progress' },
+  { value: 'done', label: 'Done' },
+];
+
+export const COLLECTIONS = [
+  { slug: 'reading', kind: 'book', title: 'Reading', add: 'Add a book' },
+  { slug: 'learning', kind: 'learning', title: 'Learning', add: 'Add a topic' },
+  { slug: 'projects', kind: 'project', title: 'Creative Projects', add: 'Add a project' },
+  { slug: 'activities', kind: 'activity', title: 'Fitness & Experiences', add: 'Add an activity' },
+];
 
 export const PAGE_SIZE = 20;
 

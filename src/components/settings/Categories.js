@@ -4,6 +4,7 @@ import { useState } from 'react';
 import FormDialog from '@/components/ui/FormDialog';
 import Menu from '@/components/ui/Menu';
 import { LIMITS } from '@/lib/goals';
+import { COLLECTIONS } from '@/lib/journal';
 import styles from './Categories.module.css';
 
 function NameField({ value }) {
@@ -48,9 +49,20 @@ export default function Categories({ categories }) {
           title="New category"
           submitLabel="Add category"
           onClose={close}
-          toRequest={({ name }) => ['POST', '/api/categories', { name }]}
+          toRequest={(values) => ['POST', '/api/categories', values]}
         >
           <NameField />
+          <label className="field">
+            Entries in it are
+            <select name="defaultKind" defaultValue="general">
+              <option value="general">Ordinary entries</option>
+              {COLLECTIONS.map((collection) => (
+                <option key={collection.kind} value={collection.kind}>
+                  Part of {collection.title}
+                </option>
+              ))}
+            </select>
+          </label>
         </FormDialog>
       )}
       {type === 'rename' && (

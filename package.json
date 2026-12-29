@@ -6,15 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run"
   },
   "dependencies": {
+    "mongoose": "^9.14.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3"
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "vitest": "^5.1.2"
   }
 }

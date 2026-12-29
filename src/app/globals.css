@@ -1,0 +1,51 @@
+:root {
+  --ivory: #faf6ee;
+  --paper: #fffdf8;
+  --sage: #8a9a7b;
+  --sage-strong: #55664a;
+  --rose: #c99a96;
+  --terracotta: #b86b4b;
+  --terracotta-strong: #95502f; /* readable on ivory for text and buttons */
+  --ink: #3b2f2a;
+  --ink-soft: #6b5c54;
+  --line: #e5dccd;
+  --shadow: 0 2px 12px rgb(59 47 42 / 8%);
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--terracotta-strong);
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--terracotta-strong);
+  outline-offset: 2px;
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import Dialog from '@/components/ui/Dialog';
+import Dialog from './Dialog';
 import { useSave } from './useSave';
 
 /**

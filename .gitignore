@@ -43,3 +43,6 @@ next-env.d.ts
 # keep the variable template, never commit backups
 !.env.example
 /backups/
+
+# personal seed data: never upload
+/private/

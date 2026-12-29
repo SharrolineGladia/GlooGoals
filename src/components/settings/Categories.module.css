@@ -1,0 +1,17 @@
+.section {
+  max-width: 28rem;
+  margin-bottom: 2.5rem;
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}

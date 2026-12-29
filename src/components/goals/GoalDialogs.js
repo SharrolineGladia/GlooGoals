@@ -1,7 +1,7 @@
 'use client';
 
 import { LIMITS, STATUSES } from '@/lib/goals';
-import FormDialog from './FormDialog';
+import FormDialog from '@/components/ui/FormDialog';
 
 function CategoryName({ value }) {
   return (

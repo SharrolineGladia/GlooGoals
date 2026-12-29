@@ -10,7 +10,7 @@ import {
   NewCategoryDialog,
   RenameCategoryDialog,
 } from './GoalDialogs';
-import { useSave } from './useSave';
+import { useSave } from '@/components/ui/useSave';
 import styles from './Goals.module.css';
 
 /** The ids in a new order, with the item at `index` moved one step. */

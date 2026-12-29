@@ -3,14 +3,17 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 
-/** Sends a change to the server, then reloads the page data. */
+/**
+ * Sends a change to the server, then reloads the page data. save() resolves to
+ * the server's reply, or false if nothing was saved.
+ */
 export function useSave() {
   const router = useRouter();
   const [sending, setSending] = useState(false);
   const [refreshing, startRefresh] = useTransition();
   const [error, setError] = useState('');
 
-  async function save(method, url, body) {
+  async function save(method, url, body, { refresh = true } = {}) {
     setSending(true);
     setError('');
     try {
@@ -30,8 +33,8 @@ export function useSave() {
         startRefresh(() => router.refresh()); // show what is really stored
         return false;
       }
-      startRefresh(() => router.refresh());
-      return true;
+      if (refresh) startRefresh(() => router.refresh());
+      return await response.json();
     } catch {
       setError('Could not reach the server. Check your connection.');
       return false;
